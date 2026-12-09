@@ -287,6 +287,13 @@ class GitLab:
                 (n.get("author") or {}).get("id") == self.cfg.author_id for n in real
             ):
                 continue
+            # A thread nobody else joined has no other side to answer it. Who
+            # wrote last is the one rule that holds everywhere else, but with
+            # one writer it reads as 相手待ち about a conversation of one.
+            if all(
+                (n.get("author") or {}).get("id") == self.cfg.author_id for n in real
+            ):
+                continue
             # Only a diff discussion can be resolved. A plain comment carries no
             # `resolved` at all, and reading its absence as "settled" would drop
             # every question asked outside the diff.

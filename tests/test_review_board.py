@@ -194,9 +194,23 @@ def test_a_thread_you_opened_is_marked_as_yours():
     gl = gitlab_with(
         [{"id": "dddddd44",
           "notes": [{"body": "why?", "resolvable": True, "resolved": False,
-                     "author": {"username": "you", "id": 7}}]}]
+                     "author": {"username": "you", "id": 7}},
+                    {"body": "looking", "resolvable": True, "resolved": False,
+                     "author": {"username": "sato_k", "id": 9}}]}]
     )
     assert gl.threads(mr())[0].mine is True
+
+
+def test_a_thread_nobody_else_joined_is_not_waiting_on_anyone():
+    """Your own note with no reply has no other side to answer it."""
+    gl = gitlab_with(
+        [{"id": "cccccc33",
+          "notes": [{"body": "note to self", "resolvable": True, "resolved": False,
+                     "author": {"username": "you", "id": 7}},
+                    {"body": "and one more", "resolvable": True, "resolved": False,
+                     "author": {"username": "you", "id": 7}}]}]
+    )
+    assert gl.threads(mr()) == []
 
 
 def test_a_bots_automatic_notice_is_not_a_thread_to_answer():

@@ -390,6 +390,10 @@ discussion between two other people is not waiting on you whoever wrote last,
 and one whose points you have all answered reads as settled — your part of
 that review is done, whatever is left between them.
 
+A thread nobody else joined is settled too. Who wrote last says nothing when
+there is only one writer: your own note with no reply has no other side to
+wait for.
+
 The `Updated` column is how long ago, not a clock time — `45m ago`, `3h ago`,
 `9d ago` — because what a board is read for is who has been waiting and for
 how long. A merge request is dated by its own last change, a thread by its
